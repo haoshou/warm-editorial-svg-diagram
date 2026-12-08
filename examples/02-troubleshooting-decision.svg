@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">线上接口 RT 飙升 · 5 分钟只读分层排障路径</title>
+  <desc id="desc">先只读采集证据，依次检查接入层、应用层与依赖层，再按已确认、疑似、已排除收敛结论。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17212b; }
+      .muted { fill: #475569; } .subtle { fill: #64748b; } .green { fill: #126052; }
+      .blue { fill: #2a5c8a; } .orange { fill: #c85a32; } .amber { fill: #b86e1f; }
+      .white { fill: #ffffff; } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .card { fill: #ffffff; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-green { fill: #f2f8f6; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-blue { fill: #e8f0f8; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-warm { fill: #fffaf3; stroke: #e6c69c; stroke-width: 1.4; }
+      .divider { stroke: #e2dac9; stroke-width: 1.2; }
+    </style>
+    <filter id="shadow" x="-3%" y="-5%" width="106%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2f28" flood-opacity=".06"/></filter>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#126052"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a5c8a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#faf7ef"/>
+<text x="52" y="56" font-size="28" font-weight="700" text-anchor="start" class="green">线上接口 RT 飙升 · 5 分钟只读分层排障路径</text>
+<text x="54" y="84" font-size="15" font-weight="400" text-anchor="start" class="muted">SRE 快速分层  ·  证据先行  ·  未授权不变更</text>
+<rect x="52" y="105" width="1496" height="54" rx="12" class="soft-warm"/>
+<text x="76" y="139" font-size="17" font-weight="700" text-anchor="start" class="amber">纪律：先只读后变更</text>
+<text x="330" y="139" font-size="15" font-weight="400" text-anchor="start" class="muted">固定时间窗与影响范围；先比对基线，再保留命令输出、时间戳和请求样本。</text>
+<path d="M 245 343 L 284 343" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 525 343 L 565 343" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 806 343 L 846 343" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 1087 343 L 1127 343" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<rect x="240" y="307" width="50" height="25" rx="6" fill="#faf7ef"/><text x="265.0" y="324" font-size="12" font-weight="600" text-anchor="middle" class="green">信号</text>
+<rect x="524" y="307" width="50" height="25" rx="6" fill="#faf7ef"/><text x="549.0" y="324" font-size="12" font-weight="600" text-anchor="middle" class="green">分层</text>
+<rect x="805" y="307" width="50" height="25" rx="6" fill="#faf7ef"/><text x="830.0" y="324" font-size="12" font-weight="600" text-anchor="middle" class="green">证据</text>
+<rect x="1086" y="307" width="50" height="25" rx="6" fill="#faf7ef"/><text x="1111.0" y="324" font-size="12" font-weight="600" text-anchor="middle" class="green">归类</text>
+<rect x="52" y="202" width="193" height="282" rx="14" class="soft-blue" filter="url(#shadow)"/>
+<text x="74" y="240" font-size="19" font-weight="700" text-anchor="start" class="blue">入口异常信号</text>
+<text x="74" y="283" font-size="14" font-weight="400" text-anchor="start" class="muted">• P95 / P99 上升</text>
+<text x="74" y="319" font-size="14" font-weight="400" text-anchor="start" class="muted">• 5xx 与超时增加</text>
+<text x="74" y="355" font-size="14" font-weight="400" text-anchor="start" class="muted">• 单接口或全站异常</text>
+<text x="74" y="391" font-size="14" font-weight="400" text-anchor="start" class="muted">• 异常时段与时长</text>
+<text x="74" y="444" font-size="13" font-weight="400" text-anchor="start" class="subtle">记录请求 ID 与时间窗</text>
+<rect x="284" y="202" width="241" height="282" rx="14" class="soft-blue" filter="url(#shadow)"/>
+<text x="304" y="240" font-size="18" font-weight="700" text-anchor="start" class="blue">01  接入层</text>
+<text x="304" y="277" font-size="14" font-weight="600" text-anchor="start" class="muted">网关 / DNS / LB</text>
+<line x1="304" y1="294" x2="505" y2="294" class="divider"/>
+<text x="304" y="330" font-size="13" font-weight="400" text-anchor="start" class="muted">比对路由与健康检查</text>
+<text x="304" y="365" font-size="13" font-weight="400" text-anchor="start" class="muted">查看延迟、5xx 分布</text>
+<text x="304" y="400" font-size="13" font-weight="400" text-anchor="start" class="muted">只读指标与访问日志</text>
+<text x="304" y="448" font-size="13" font-weight="400" text-anchor="start" class="subtle">核对 Ingress / LB 延迟分布</text>
+<rect x="565" y="202" width="241" height="282" rx="14" class="soft-green" filter="url(#shadow)"/>
+<text x="585" y="240" font-size="18" font-weight="700" text-anchor="start" class="green">02  应用层</text>
+<text x="585" y="277" font-size="14" font-weight="600" text-anchor="start" class="muted">JVM / 线程池 / 锁</text>
+<line x1="585" y1="294" x2="786" y2="294" class="divider"/>
+<text x="585" y="330" font-size="13" font-weight="400" text-anchor="start" class="muted">核对 GC 与停顿时间</text>
+<text x="585" y="365" font-size="13" font-weight="400" text-anchor="start" class="muted">查看队列、活跃线程</text>
+<text x="585" y="400" font-size="13" font-weight="400" text-anchor="start" class="muted">线程转储需先授权</text>
+<text x="585" y="448" font-size="13" font-weight="400" text-anchor="start" class="subtle">核对 GC 停顿与线程池水位</text>
+<rect x="846" y="202" width="241" height="282" rx="14" class="soft-warm" filter="url(#shadow)"/>
+<text x="866" y="240" font-size="18" font-weight="700" text-anchor="start" class="orange">03  依赖层</text>
+<text x="866" y="277" font-size="14" font-weight="600" text-anchor="start" class="muted">SQL / Redis / 下游</text>
+<line x1="866" y1="294" x2="1067" y2="294" class="divider"/>
+<text x="866" y="330" font-size="13" font-weight="400" text-anchor="start" class="muted">慢 SQL 与连接池等待</text>
+<text x="866" y="365" font-size="13" font-weight="400" text-anchor="start" class="muted">热 Key、超时与重试</text>
+<text x="866" y="400" font-size="13" font-weight="400" text-anchor="start" class="muted">定位调用链与依赖</text>
+<text x="866" y="448" font-size="13" font-weight="400" text-anchor="start" class="subtle">核对慢 SQL 与连接池等待</text>
+<rect x="1127" y="202" width="421" height="282" rx="14" class="card" filter="url(#shadow)"/>
+<text x="1151" y="240" font-size="19" font-weight="700" text-anchor="start" class="green">分级结论卡</text>
+<rect x="1151" y="262" width="110" height="34" rx="8" fill="#f2f8f6"/>
+<text x="1206" y="286" font-size="13" font-weight="700" text-anchor="middle" class="green">已确认</text>
+<text x="1280" y="286" font-size="13" font-weight="400" text-anchor="start" class="muted">有重复证据，可定位影响范围</text>
+<rect x="1151" y="326" width="110" height="34" rx="8" fill="#fffaf3"/>
+<text x="1206" y="350" font-size="13" font-weight="700" text-anchor="middle" class="amber">疑似</text>
+<text x="1280" y="350" font-size="13" font-weight="400" text-anchor="start" class="muted">存在相关性，需补充验证</text>
+<rect x="1151" y="390" width="110" height="34" rx="8" fill="#e8f0f8"/>
+<text x="1206" y="414" font-size="13" font-weight="700" text-anchor="middle" class="blue">已排除</text>
+<text x="1280" y="414" font-size="13" font-weight="400" text-anchor="start" class="muted">证据不支持，记录排除依据</text>
+<rect x="52" y="554" width="1496" height="101" rx="14" class="card" filter="url(#shadow)"/>
+<text x="76" y="590" font-size="17" font-weight="700" text-anchor="start" class="green">5 分钟内输出</text>
+<text x="76" y="622" font-size="15" font-weight="400" text-anchor="start" class="muted">影响面  ·  时间线  ·  已收集证据  ·  当前结论级别  ·  下一步只读验证</text>
+<rect x="52" y="699" width="1496" height="98" rx="14" class="soft-warm"/>
+<text x="76" y="739" font-size="18" font-weight="700" text-anchor="start" class="amber">止血与回滚门禁</text>
+<text x="330" y="739" font-size="15" font-weight="400" text-anchor="start" class="muted">先止血再根治；任何变更前确认授权、影响、回滚步骤与观测指标。</text>
+<text x="330" y="770" font-size="14" font-weight="400" text-anchor="start" class="subtle">无明确授权时保持只读，升级给值班负责人决策。</text>
+</svg>

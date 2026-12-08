@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">同步直连 vs 事件驱动异步化 · 架构演进对比</title>
+  <desc id="desc">对比同步强耦合与事件驱动异步化：展示延迟、吞吐、故障隔离及回滚收益，并明确迁移门禁。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17212b; }
+      .muted { fill: #475569; } .subtle { fill: #64748b; } .green { fill: #126052; }
+      .blue { fill: #2a5c8a; } .orange { fill: #c85a32; } .amber { fill: #b86e1f; }
+      .white { fill: #ffffff; } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .card { fill: #ffffff; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-green { fill: #f2f8f6; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-blue { fill: #e8f0f8; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-warm { fill: #fffaf3; stroke: #e6c69c; stroke-width: 1.4; }
+      .divider { stroke: #e2dac9; stroke-width: 1.2; }
+    </style>
+    <filter id="shadow" x="-3%" y="-5%" width="106%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2f28" flood-opacity=".06"/></filter>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#126052"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a5c8a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#faf7ef"/>
+<text x="52" y="56" font-size="28" font-weight="700" text-anchor="start" class="green">同步直连 vs 事件驱动异步化 · 架构演进对比</text>
+<text x="54" y="84" font-size="15" font-weight="400" text-anchor="start" class="muted">目标：解耦慢依赖与业务请求  ·  结果以压测与灰度数据复核</text>
+<rect x="52" y="112" width="362" height="112" rx="14" class="card" filter="url(#shadow)"/>
+<rect x="52" y="112" width="8" height="112" rx="4" fill="#2a5c8a"/>
+<text x="80" y="145" font-size="14" font-weight="600" text-anchor="start" class="muted">P99 延迟</text>
+<text x="80" y="187" font-size="21" font-weight="700" text-anchor="start" class="blue">1,280ms → 145ms</text>
+<rect x="430" y="112" width="362" height="112" rx="14" class="card" filter="url(#shadow)"/>
+<rect x="430" y="112" width="8" height="112" rx="4" fill="#126052"/>
+<text x="458" y="145" font-size="14" font-weight="600" text-anchor="start" class="muted">峰值吞吐</text>
+<text x="458" y="187" font-size="21" font-weight="700" text-anchor="start" class="green">800 → 4,500 QPS</text>
+<rect x="808" y="112" width="362" height="112" rx="14" class="card" filter="url(#shadow)"/>
+<rect x="808" y="112" width="8" height="112" rx="4" fill="#c85a32"/>
+<text x="836" y="145" font-size="14" font-weight="600" text-anchor="start" class="muted">下游故障隔离</text>
+<text x="836" y="187" font-size="21" font-weight="700" text-anchor="start" class="orange">级联雪崩 → 独立重试</text>
+<rect x="1186" y="112" width="362" height="112" rx="14" class="card" filter="url(#shadow)"/>
+<rect x="1186" y="112" width="8" height="112" rx="4" fill="#b86e1f"/>
+<text x="1214" y="145" font-size="14" font-weight="600" text-anchor="start" class="muted">回滚耗时</text>
+<text x="1214" y="187" font-size="21" font-weight="700" text-anchor="start" class="amber">&lt; 2 分钟灰度切回</text>
+<text x="52" y="272" font-size="21" font-weight="700" text-anchor="start" class="orange">改造前 · 同步强耦合痛点</text>
+<text x="825" y="272" font-size="21" font-weight="700" text-anchor="start" class="green">改造后 · 异步解耦收益</text>
+<rect x="52" y="294" width="723" height="124" rx="13" class="card" filter="url(#shadow)"/>
+<rect x="52" y="294" width="7" height="124" rx="4" fill="#c85a32"/>
+<rect x="74" y="314" width="34" height="34" rx="17" fill="#faeedd"/>
+<text x="91" y="337" font-size="15" font-weight="700" text-anchor="middle" class="orange">1</text>
+<text x="126" y="337" font-size="17" font-weight="700" text-anchor="start" class="orange">请求链路串行等待</text>
+<text x="126" y="369" font-size="13" font-weight="400" text-anchor="start" class="muted">订单请求同步调用库存、履约与通知；总耗时被最慢依赖拖长。</text>
+<text x="126" y="397" font-size="12" font-weight="400" text-anchor="start" class="subtle">高延迟向上游传播</text>
+<rect x="52" y="433" width="723" height="124" rx="13" class="card" filter="url(#shadow)"/>
+<rect x="52" y="433" width="7" height="124" rx="4" fill="#c85a32"/>
+<rect x="74" y="453" width="34" height="34" rx="17" fill="#faeedd"/>
+<text x="91" y="476" font-size="15" font-weight="700" text-anchor="middle" class="orange">2</text>
+<text x="126" y="476" font-size="17" font-weight="700" text-anchor="start" class="orange">故障互相放大</text>
+<text x="126" y="508" font-size="13" font-weight="400" text-anchor="start" class="muted">下游变慢占满线程与连接池，重试叠加后引发级联拥塞。</text>
+<text x="126" y="536" font-size="12" font-weight="400" text-anchor="start" class="subtle">共享资源形成放大器</text>
+<rect x="52" y="572" width="723" height="124" rx="13" class="card" filter="url(#shadow)"/>
+<rect x="52" y="572" width="7" height="124" rx="4" fill="#c85a32"/>
+<rect x="74" y="592" width="34" height="34" rx="17" fill="#faeedd"/>
+<text x="91" y="615" font-size="15" font-weight="700" text-anchor="middle" class="orange">3</text>
+<text x="126" y="615" font-size="17" font-weight="700" text-anchor="start" class="orange">变更回滚困难</text>
+<text x="126" y="647" font-size="13" font-weight="400" text-anchor="start" class="muted">调用关系紧耦合，发布与回滚窗口长，故障定位依赖人工串查。</text>
+<text x="126" y="675" font-size="12" font-weight="400" text-anchor="start" class="subtle">恢复路径不够独立</text>
+<rect x="825" y="294" width="723" height="124" rx="13" class="soft-green" filter="url(#shadow)"/>
+<rect x="825" y="294" width="7" height="124" rx="4" fill="#126052"/>
+<rect x="847" y="314" width="34" height="34" rx="17" fill="#e6f2ef"/>
+<text x="864" y="337" font-size="15" font-weight="700" text-anchor="middle" class="green">1</text>
+<text x="899" y="337" font-size="17" font-weight="700" text-anchor="start" class="green">事件快速落库</text>
+<text x="899" y="369" font-size="13" font-weight="400" text-anchor="start" class="muted">请求只完成本地事务与 Outbox 写入；投递由后台异步完成。</text>
+<text x="899" y="397" font-size="12" font-weight="400" text-anchor="start" class="subtle">前台链路更短</text>
+<rect x="825" y="433" width="723" height="124" rx="13" class="soft-green" filter="url(#shadow)"/>
+<rect x="825" y="433" width="7" height="124" rx="4" fill="#126052"/>
+<rect x="847" y="453" width="34" height="34" rx="17" fill="#e6f2ef"/>
+<text x="864" y="476" font-size="15" font-weight="700" text-anchor="middle" class="green">2</text>
+<text x="899" y="476" font-size="17" font-weight="700" text-anchor="start" class="green">消费隔离与恢复</text>
+<text x="899" y="508" font-size="13" font-weight="400" text-anchor="start" class="muted">消费组独立扩缩容；重试、DLQ 与幂等处理限制故障范围。</text>
+<text x="899" y="536" font-size="12" font-weight="400" text-anchor="start" class="subtle">失败可重放补偿</text>
+<rect x="825" y="572" width="723" height="124" rx="13" class="soft-green" filter="url(#shadow)"/>
+<rect x="825" y="572" width="7" height="124" rx="4" fill="#126052"/>
+<rect x="847" y="592" width="34" height="34" rx="17" fill="#e6f2ef"/>
+<text x="864" y="615" font-size="15" font-weight="700" text-anchor="middle" class="green">3</text>
+<text x="899" y="615" font-size="17" font-weight="700" text-anchor="start" class="green">小步灰度切换</text>
+<text x="899" y="647" font-size="13" font-weight="400" text-anchor="start" class="muted">按流量逐步启用新链路，监控对账差异，保留快速切回开关。</text>
+<text x="899" y="675" font-size="12" font-weight="400" text-anchor="start" class="subtle">回滚边界可验证</text>
+<rect x="52" y="750" width="1496" height="88" rx="14" fill="#126052"/>
+<text x="78" y="786" font-size="17" font-weight="700" text-anchor="start" class="white">迁移门禁</text>
+<text x="230" y="786" font-size="16" font-weight="600" text-anchor="start" class="white">双写灰度 → 对账校验 → 分批切流</text>
+<text x="230" y="815" font-size="14" font-weight="400" text-anchor="start" class="white">任一关键指标越界即暂停并按预案回滚；先证明一致性，再扩大流量。</text>
+</svg>

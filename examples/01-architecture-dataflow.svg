@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">微服务订单异步解耦架构 · 数据流与容错边界</title>
+  <desc id="desc">Java 与 Spring Boot 订单平台的异步数据流：入口治理、事务 Outbox、事件总线、下游隔离与观测审计。</desc>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #17212b; }
+      .muted { fill: #475569; } .subtle { fill: #64748b; } .green { fill: #126052; }
+      .blue { fill: #2a5c8a; } .orange { fill: #c85a32; } .amber { fill: #b86e1f; }
+      .white { fill: #ffffff; } .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .card { fill: #ffffff; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-green { fill: #f2f8f6; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-blue { fill: #e8f0f8; stroke: #dfd8c8; stroke-width: 1.4; }
+      .soft-warm { fill: #fffaf3; stroke: #e6c69c; stroke-width: 1.4; }
+      .divider { stroke: #e2dac9; stroke-width: 1.2; }
+    </style>
+    <filter id="shadow" x="-3%" y="-5%" width="106%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f2f28" flood-opacity=".06"/></filter>
+    <marker id="arrow-green" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#126052"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2a5c8a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="900" fill="#faf7ef"/>
+<text x="52" y="56" font-size="28" font-weight="700" text-anchor="start" class="green">微服务订单异步解耦架构 · 数据流与容错边界</text>
+<text x="54" y="84" font-size="15" font-weight="400" text-anchor="start" class="muted">Java / Spring Boot  ·  事务内可靠发布  ·  可重试、可追踪、可隔离</text>
+<path d="M 212 247 L 264 247" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 447 247 L 500 247" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 740 247 L 798 247" fill="none" stroke="#126052" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-green)"/>
+<path d="M 1003 247 L 1080 247 L 1080 170 L 1120 170" fill="none" stroke="#126052" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 1080 247 L 1120 247" fill="none" stroke="#126052" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+<path d="M 1080 247 L 1080 324 L 1120 324" fill="none" stroke="#126052" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M 1080 170 L 1120 170" fill="none" stroke="#126052" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+<path d="M 1080 324 L 1120 324" fill="none" stroke="#126052" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+<rect x="212" y="211" width="58" height="25" rx="6" fill="#faf7ef"/><text x="241.0" y="228" font-size="12" font-weight="600" text-anchor="middle" class="green">HTTPS</text>
+<rect x="446" y="211" width="54" height="25" rx="6" fill="#faf7ef"/><text x="473.0" y="228" font-size="12" font-weight="600" text-anchor="middle" class="green">鉴权</text>
+<rect x="740" y="211" width="58" height="25" rx="6" fill="#faf7ef"/><text x="769.0" y="228" font-size="12" font-weight="600" text-anchor="middle" class="green">提交</text>
+<rect x="1003" y="210" width="72" height="25" rx="6" fill="#faf7ef"/><text x="1039.0" y="227" font-size="12" font-weight="600" text-anchor="middle" class="green">事件分发</text>
+<rect x="52" y="192" width="160" height="110" rx="14" class="soft-blue" filter="url(#shadow)"/>
+<text x="72" y="224" font-size="19" font-weight="700" text-anchor="start" class="blue">客户端请求</text>
+<text x="72" y="252" font-size="15" font-weight="400" text-anchor="start" class="muted">创建订单</text>
+<text x="72" y="276" font-size="13" font-weight="400" text-anchor="start" class="subtle">请求 ID 贯穿链路</text>
+<rect x="264" y="192" width="183" height="110" rx="14" class="card" filter="url(#shadow)"/>
+<text x="284" y="224" font-size="19" font-weight="700" text-anchor="start" class="green">API 网关</text>
+<text x="284" y="252" font-size="15" font-weight="400" text-anchor="start" class="muted">限流 · 鉴权</text>
+<text x="284" y="276" font-size="13" font-weight="400" text-anchor="start" class="subtle">请求校验与路由</text>
+<rect x="500" y="176" width="240" height="142" rx="14" class="soft-green" filter="url(#shadow)"/>
+<text x="522" y="207" font-size="20" font-weight="700" text-anchor="start" class="green">订单服务</text>
+<text x="522" y="237" font-size="14" font-weight="400" text-anchor="start" class="muted">Spring Boot · 参数校验</text>
+<text x="522" y="262" font-size="14" font-weight="400" text-anchor="start" class="muted">Redis 幂等键 + MySQL</text>
+<text x="522" y="287" font-size="14" font-weight="400" text-anchor="start" class="muted">本地事务写入 Outbox</text>
+<rect x="798" y="192" width="205" height="110" rx="14" class="soft-blue" filter="url(#shadow)"/>
+<text x="819" y="224" font-size="19" font-weight="700" text-anchor="start" class="blue">Kafka 事件总线</text>
+<text x="819" y="252" font-size="14" font-weight="400" text-anchor="start" class="muted">Topic 分区 · 消费组</text>
+<text x="819" y="276" font-size="14" font-weight="600" text-anchor="start" class="orange">失败重试 → DLQ</text>
+<rect x="1120" y="137" width="428" height="66" rx="12" class="card" filter="url(#shadow)"/>
+<text x="1140" y="164" font-size="17" font-weight="700" text-anchor="start" class="green">履约服务</text>
+<text x="1140" y="187" font-size="13" font-weight="400" text-anchor="start" class="muted">独立消费 · 幂等处理 · 失败重试</text>
+<rect x="1120" y="214" width="428" height="66" rx="12" class="card" filter="url(#shadow)"/>
+<text x="1140" y="241" font-size="17" font-weight="700" text-anchor="start" class="green">通知服务</text>
+<text x="1140" y="264" font-size="13" font-weight="400" text-anchor="start" class="muted">异步触达 · 限速保护 · 可补偿</text>
+<rect x="1120" y="291" width="428" height="66" rx="12" class="card" filter="url(#shadow)"/>
+<text x="1140" y="318" font-size="17" font-weight="700" text-anchor="start" class="blue">观测与审计</text>
+<text x="1140" y="341" font-size="13" font-weight="400" text-anchor="start" class="muted">Trace / 指标 / 审计事件统一关联</text>
+<text x="52" y="410" font-size="22" font-weight="700" text-anchor="start" class="green">架构设计要点</text>
+<rect x="52" y="432" width="464" height="220" rx="14" class="card" filter="url(#shadow)"/>
+<text x="76" y="470" font-size="14" font-weight="700" text-anchor="start" class="orange">01</text>
+<text x="120" y="470" font-size="20" font-weight="700" text-anchor="start" class="green">幂等防重</text>
+<text x="76" y="518" font-size="16" font-weight="400" text-anchor="start" class="muted">业务键 + 状态约束</text>
+<text x="76" y="550" font-size="16" font-weight="400" text-anchor="start" class="muted">重复投递不重复生效</text>
+<line x1="76" y1="580" x2="492" y2="580" class="divider"/>
+<text x="76" y="613" font-size="14" font-weight="400" text-anchor="start" class="subtle">唯一业务键 + 状态机守卫</text>
+<rect x="568" y="432" width="464" height="220" rx="14" class="card" filter="url(#shadow)"/>
+<text x="592" y="470" font-size="14" font-weight="700" text-anchor="start" class="orange">02</text>
+<text x="636" y="470" font-size="20" font-weight="700" text-anchor="start" class="green">Outbox 最终一致</text>
+<text x="592" y="518" font-size="16" font-weight="400" text-anchor="start" class="muted">业务数据与事件同事务</text>
+<text x="592" y="550" font-size="16" font-weight="400" text-anchor="start" class="muted">异步发布，定期补偿</text>
+<line x1="592" y1="580" x2="1008" y2="580" class="divider"/>
+<text x="592" y="613" font-size="14" font-weight="400" text-anchor="start" class="subtle">定时扫表补发 + 死信告警</text>
+<rect x="1084" y="432" width="464" height="220" rx="14" class="card" filter="url(#shadow)"/>
+<text x="1108" y="470" font-size="14" font-weight="700" text-anchor="start" class="orange">03</text>
+<text x="1152" y="470" font-size="20" font-weight="700" text-anchor="start" class="green">可观测追踪</text>
+<text x="1108" y="518" font-size="16" font-weight="400" text-anchor="start" class="muted">Trace ID 跨服务透传</text>
+<text x="1108" y="550" font-size="16" font-weight="400" text-anchor="start" class="muted">指标、日志与审计关联</text>
+<line x1="1108" y1="580" x2="1524" y2="580" class="divider"/>
+<text x="1108" y="613" font-size="14" font-weight="400" text-anchor="start" class="subtle">指标 / 日志 / Trace 三关联</text>
+<rect x="52" y="682" width="1496" height="112" rx="14" fill="#126052"/>
+<text x="80" y="728" font-size="18" font-weight="700" text-anchor="start" class="white">可靠异步的关键：</text>
+<text x="80" y="762" font-size="17" font-weight="500" text-anchor="start" class="white">事务边界内落库，事务边界外投递；以幂等、重试、DLQ 与追踪构成可恢复闭环。</text>
+</svg>
