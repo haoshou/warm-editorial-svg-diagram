@@ -1,4 +1,4 @@
-点击右上角 `Copy raw file`，直接粘贴到 Gemini 3.8 Flash 的 System Instruction / Gem 或对话第一条消息即可生效。
+v2.0 暖纸编辑风 × ByteByteGo 结构增强版。点击右上角 `Copy raw file`，直接粘贴到 Gemini 3.8 Flash 的 System Instruction / Gem 或对话第一条消息即可生效。
 
 ---
 
@@ -96,6 +96,51 @@
 - 左侧 4 张交付卡向下铺排至 `y≈748`；右侧资源、风险、下周 3 张统计卡底边对齐至 `y≈748`。
 - 底部全宽居中收口横幅：`x=52,y=772,w=1496,h=86`，聚焦本周复盘与下周最小第一步。
 
+## ByteByteGo 结构增强四件套（v2.0）
+
+### 1. 六枚 24×24 `<symbol>` 图标
+
+将以下极简符号放在 `<defs>`，使用 `<use href="#ico-client" x="..." y="..." width="24" height="24"/>`，替换 ID 即可调用其他图标。只用直线、矩形和椭圆，不加复杂曲线。
+
+```xml
+<symbol id="ico-client" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="#126052" stroke-width="1.8"/><line x1="3" y1="8" x2="21" y2="8" stroke="#126052" stroke-width="1.8"/></symbol>
+<symbol id="ico-gateway" viewBox="0 0 24 24"><path d="M12 2.5 20 5.5v5.8c0 5-3.3 8.5-8 10.2-4.7-1.7-8-5.2-8-10.2V5.5z" fill="none" stroke="#126052" stroke-width="1.8"/><path d="M8 12h8" stroke="#126052" stroke-width="1.8"/></symbol>
+<symbol id="ico-service" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="1.5" fill="none" stroke="#126052" stroke-width="1.7"/><rect x="3" y="13.5" width="18" height="7" rx="1.5" fill="none" stroke="#126052" stroke-width="1.7"/><circle cx="6.5" cy="7" r="1" fill="#126052"/><circle cx="6.5" cy="17" r="1" fill="#126052"/></symbol>
+<symbol id="ico-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" fill="none" stroke="#126052" stroke-width="1.7"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" fill="none" stroke="#126052" stroke-width="1.7"/></symbol>
+<symbol id="ico-cache" viewBox="0 0 24 24"><path d="M13.5 2.5 5.5 13h5l-1 8.5L18.5 10h-5z" fill="none" stroke="#2a5c8a" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="ico-queue" viewBox="0 0 24 24"><path d="M2 12h20" fill="none" stroke="#2a5c8a" stroke-width="1.7"/><rect x="5" y="7" width="3" height="10" rx=".6" fill="#e8f0f8" stroke="#2a5c8a" stroke-width="1.4"/><rect x="11" y="7" width="3" height="10" rx=".6" fill="#e8f0f8" stroke="#2a5c8a" stroke-width="1.4"/><rect x="17" y="7" width="3" height="10" rx=".6" fill="#e8f0f8" stroke="#2a5c8a" stroke-width="1.4"/></symbol>
+```
+
+### 2. 三态 `<marker>` 箭头
+
+```xml
+<marker id="arrow-sync" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 10 5 0 10z" fill="#126052"/></marker>
+<marker id="arrow-async" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 10 5 0 10z" fill="#2a5c8a"/></marker>
+<marker id="arrow-alert" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 10 5 0 10z" fill="#c85a32"/></marker>
+```
+
+同步实线 `#126052 / 2.2px`；异步 / 缓存虚线 `#2a5c8a / 2px / 6,4`；异常 / DLQ 虚线 `#c85a32 / 2px / 5,3`。分别用 `arrow-sync`、`arrow-async`、`arrow-alert`。每步加 `r="11"` 实心圆和居中白色粗体数字（`font-size="11.5" font-weight="700"`）；同步 / 异步 / 异常分别用绿 / 蓝 / 橙。编号圆点与箭头净距 ≥12px，旁边用暖纸底衬写 ≤8 字标签，整图步号唯一（分支可 `7A / 7B`）。
+
+### 3. 虚线分区与泳道
+
+用柔底或透明底，边框 `stroke="#cfc7b6" stroke-width="1.4" stroke-dasharray="6,4" rx="14"`；左上角紧凑标签胶囊。泳道容器与卡片留白，交接线只走空白间隙，绝不穿过非端点卡片。
+
+### 新布局骨架 5–6
+
+#### 5. 高并发步进架构图
+
+- 图例 `x=960,y=48,w=588,h=38`；主图虚线分区 `y=114,h=488`：入口 `x=48,w=320`、核心域 `x=398,w=422`、存储 / 异步域 `x=850,w=702`。
+- 入口卡客户端 `y≈174`、网关 `y≈398`；核心服务 `x≈470,y≈190`、缓存 `x≈480,y≈390`；数据库 / 队列列 `x≈884`，消费者 / DLQ 列 `x≈1200`。
+- 用 1–6 唯一步号表示 HTTPS、鉴权、缓存读写、主库回源、异步队列、死信隔离。所有连线正交，先线后卡。
+- 要点卡 `x=48/556/1064,y=624,w=486,h=132`；总结条 `x=48,y=776,w=1502,h=86`。
+
+#### 6. CI/CD 泳道流水线
+
+- 三行泳道 `y=116/329/542,h=190`；左侧阶段牌 `x=48,w=138`，虚线容器 `x=198,w=1354`。
+- CI 与 CD 各 3 张步骤卡 `x=225/660/1095,w=330,h≈102`；编号在左上、图标在右上，卡间正交连接。
+- SRE 行左侧门禁卡 `x=228,y=584,w=350,h=104`，右侧放量 / 回滚卡 `x=960,y=560/648,w=480,h=74`；从上行只在泳道间隙交接，双结果从门禁分流。
+- 收口横幅 `x=48,y=756,w=1504,h=104`，写明不可变制品、量化放行、异常先回滚、变更留审计。
+
 ## 信息组织
 
 - 先确定阅读顺序，再决定卡片数量；每张卡只承载一个主题。
@@ -123,3 +168,5 @@
 2. **排障图**：请画一张只读分层排障决策图。现象与影响：____；时间窗：____；接入层信号：____；应用层信号：____；依赖层信号：____；已知证据：____；变更门禁：____。
 3. **方案对比**：请画一张改造前后双栏对比图。现状痛点：____；目标方案：____；关键指标及基线/目标：____；迁移步骤：____；暂停与回滚条件：____。
 4. **周报简报**：请画一张平台工程周报仪表盘。周期：____；交付事项：____；核心 SLA：____；变更成功率：____；工时分布：____；待决策风险：____；下周第一步：____。
+5. **高并发步进架构图**：请画一张 6 步暖纸风系统架构图。业务与查询 / 下单量级：____；入口与网关策略：____；服务与幂等边界：____；缓存键、TTL 与击穿策略：____；主库与事务边界：____；队列、消费者、重试与 DLQ：____；读写一致性门禁：____。
+6. **CI/CD 泳道流水线**：请画一张 CI、CD、SRE 三层水平泳道图。代码审查 / 构建 / 测试门禁：____；镜像扫描 / 签名 / Digest：____；GitOps 与金丝雀比例：____；观测指标及基线：____；放量判定：____；自动回滚阈值与时限：____；审计留痕：____。

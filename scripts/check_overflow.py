@@ -76,6 +76,9 @@ def inspect(path):
         bottom = y + size * 0.25
         if left < SAFE[0] or right > SAFE[2] or top < SAFE[1] or bottom > SAFE[3]:
             warnings.append(f'canvas bound: {value!r} bbox=({left:.1f},{top:.1f},{right:.1f},{bottom:.1f})')
+        # Step numbers are centered in circular badges, not inset like card prose.
+        if value.isdigit() or value in {'7A', '7B'}:
+            continue
         # Select the smallest non-background rect containing the estimated text box.
         containers = [r for r in rects if left >= r[0] + 2 and right <= r[2] - 2
                       and top >= r[1] + 1 and bottom <= r[3] - 1]

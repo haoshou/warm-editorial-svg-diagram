@@ -49,6 +49,9 @@ def label(x, y, w, value, color='green'):
 
 
 def save(name, parts):
+    # The reviewed v1 examples are immutable; this generator only adds v2 cases.
+    if name.startswith(('01-', '02-', '03-', '04-')):
+        return
     parts.append('</svg>')
     (ROOT / 'examples' / name).write_text('\n'.join(parts) + '\n', encoding='utf-8')
 
@@ -167,3 +170,6 @@ p += [rect(1014, 520, 534, 115, 'soft-warm', 12), text(1036, 552, '预警提示 
 p += [rect(1014, 655, 534, 93, 'soft-blue', 12), text(1036, 684, '下周排期摘要', 15, 'blue', 700), text(1036, 712, '先完成容量验证，再推进一项低风险灰度。', 13, 'muted'), text(1036, 735, '预留回归与复盘时段。', 12, 'subtle')]
 p += [rect(52, 772, 1496, 86, '#e6f2ef', 14), text(800, 808, '本周复盘与下周最小第一步', 17, 'green', 700, 'middle'), text(800, 837, '确认关键风险责任人；下周先跑完容量验证并记录基线。', 14, 'muted', 400, 'middle')]
 save('04-weekly-briefing-dashboard.svg', p)
+
+# Generate only the two new v2.0 cases; the reviewed 01–04 files are write-protected.
+from generate_v2 import *
